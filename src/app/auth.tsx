@@ -1,11 +1,15 @@
+import { useState } from "react";
 import { KeyboardAvoidingView, Platform, Text, View } from "react-native";
-import { TextInput } from "react-native-paper";
+import { Button, TextInput } from "react-native-paper";
 
 
 export default function AuthScreen(){
+    const [isSignup, setIsSignup] = useState<boolean>(false)
     return <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? "padding" : "height"}>
         <View>
-            <Text>Create Account</Text>
+            <Text>{
+             isSignup ? 'Welcome back' : 'Create Account'}
+             </Text>
                 <TextInput
                 label='Email'
                 autoCapitalize="none"
@@ -19,6 +23,8 @@ export default function AuthScreen(){
                 keyboardType="email-address"
                 mode="outlined"
                 />
+                <Button mode="contained">{isSignup ? 'Sign In' : 'Sign Up'}</Button>
+                <Button> {isSignup ? 'Already have An account Sign In' : "Don't have An ccount Sign Up"}</Button>
         </View>
     </KeyboardAvoidingView>
 }
