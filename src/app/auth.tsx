@@ -44,12 +44,12 @@ export default function AuthScreen(){
                 style={style.inputs}
                 label='Password'
                 autoCapitalize="none"
-                keyboardType="email-address"
+                secureTextEntry
                 mode="outlined"
                 onChangeText={setPassword}
                 />
                 {error && <Text style={{color: theme.colors.error}}>{error}</Text>}
-                <Button style={style.buttons}  mode="contained">{isSignup ? 'Sign In' : 'Sign Up'}</Button>
+                <Button onPress={handleAuthentication} style={style.buttons}  mode="contained">{isSignup ? 'Sign In' : 'Sign Up'}</Button>
                 <Button onPress={handleSwitchMode}> {isSignup ? "Don't have An account Sign Up ": "Already have An account Sign In"}</Button>
         </View>
     </KeyboardAvoidingView>
