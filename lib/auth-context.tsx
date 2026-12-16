@@ -1,8 +1,9 @@
-import { createContext, useContext } from "react";
-import { ID } from "react-native-appwrite";
+import { createContext, useContext, useEffect, useState } from "react";
+import { ID, Models } from "react-native-appwrite";
 import { account } from "./appwrite";
 
 type AuthContextType = {
+  user: Models.User<Models.Preferences> | null;
   signup: (
     email: string,
     password: string,
@@ -16,6 +17,18 @@ type AuthContextType = {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<Models.Preferences | null>(null)
+  useEffect(() => {
+    getuser()
+  },[])
+  const getuser = async () => {
+    try {
+        const session = await account.get()
+        setUser(session)
+    } catch (error) {
+        setUser(null)
+    }
+  }
   const signup = async (email: string, password: string) => {
     try {
       await account.create(ID.unique(), email, password);
@@ -36,7 +49,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ signin, signup }}>
+    <AuthContext.Provider value={{user, signin, signup }}>
       {children}
     </AuthContext.Provider>
   );
