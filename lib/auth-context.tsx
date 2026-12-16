@@ -17,7 +17,7 @@ type AuthContextType = {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<Models.Preferences | null>(null)
+ const [user, setUser] = useState<Models.User<Models.Preferences> | null>(null);
   useEffect(() => {
     getuser()
   },[])
