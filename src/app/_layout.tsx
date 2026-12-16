@@ -4,14 +4,14 @@ import { AuthProvider, useAuth } from "../../lib/auth-context";
 
 function RoutGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const { user } = useAuth()
+  const { user,isLoading } = useAuth()
   const segments = useSegments()
 
   useEffect(() => {
     const inAuthGroup = segments[0] === "auth"
-    if (!user) {
+    if (!user && inAuthGroup && !isLoading) {
       router.replace("/auth");
-    } else if (user && inAuthGroup) {
+    } else if (user && inAuthGroup && !isLoading) {
       router.replace('/Index')
     }
   },[user,segments]);
