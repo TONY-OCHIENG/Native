@@ -2,6 +2,7 @@ import { useState } from "react";
 import { KeyboardAvoidingView, Platform, StyleSheet, Text, View } from "react-native";
 import { Button, TextInput, useTheme } from "react-native-paper";
 import { useAuth } from "./auth-context";
+import { useRouter } from "expo-router";
 
 
 export default function AuthScreen(){
@@ -13,6 +14,7 @@ export default function AuthScreen(){
     const handleSwitchMode = () => {
         setIsSignup(!isSignup)
     }
+    const router = useRouter()
 
     const { signin, signup } = useAuth()
 
@@ -39,6 +41,8 @@ export default function AuthScreen(){
                     return;
                 }
             }
+
+            router.replace('/Index')
         }
 
         setError(null)
