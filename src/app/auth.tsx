@@ -5,8 +5,25 @@ import { Button, TextInput } from "react-native-paper";
 
 export default function AuthScreen(){
     const [isSignup, setIsSignup] = useState<Boolean>(false)
+    const [email,setEmail] = useState<string>("")
+    const [password,setPassword] = useState<string>("")
+    const [error,setError] = useState<string | null> ("")
     const handleSwitchMode = () => {
         setIsSignup(!isSignup)
+    }
+
+    const handleAuthentication = async () => {
+        if (!email || !password) {
+            setError("Fill all fields")
+            return
+        }
+
+        if (password.length < 6) {
+            setError ("Password must be at least 6 characters")
+            return
+        }
+
+        setError(null)
     }
     return <KeyboardAvoidingView style={style.container} behavior={Platform.OS === 'ios' ? "padding" : "height"}>
         <View style={style.views}>
@@ -20,6 +37,7 @@ export default function AuthScreen(){
                 keyboardType="email-address"
                 placeholder="example@gmail.com"
                 mode="outlined"
+                onChangeText={setEmail}
                 />
                 <TextInput
                 style={style.inputs}
@@ -27,9 +45,11 @@ export default function AuthScreen(){
                 autoCapitalize="none"
                 keyboardType="email-address"
                 mode="outlined"
+                onChangeText={setPassword}
                 />
-                <Button style={style.buttons} onPress={handleSwitchMode} mode="contained">{isSignup ? 'Sign In' : 'Sign Up'}</Button>
-                <Button> {isSignup ? 'Already have An account Sign In' : "Don't have An account Sign Up"}</Button>
+                {error && <Text>{error}</Text>}
+                <Button style={style.buttons}  mode="contained">{isSignup ? 'Sign In' : 'Sign Up'}</Button>
+                <Button onPress={handleSwitchMode}> {isSignup ? "Don't have An account Sign Up ": "Already have An account Sign In"}</Button>
         </View>
     </KeyboardAvoidingView>
 }
@@ -46,7 +66,8 @@ const style = StyleSheet.create({
     },
     title: {
         textAlign:'center',
-        marginBottom:10
+        marginBottom:10,
+        fontSize:20
     },
     inputs: {
       marginBottom:8
