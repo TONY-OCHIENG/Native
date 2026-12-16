@@ -9,7 +9,7 @@ export default function Index() {
     style={styles.view}
     >
         <Text>Hello React Native</Text>  
-        <Button mode='text' onPress={signout}>Sign out</Button>
+        <Button mode='text' onPress={signout} icon={"logout"}>Sign out</Button>
     </View>
   )
 }
