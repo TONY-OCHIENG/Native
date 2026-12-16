@@ -1,5 +1,5 @@
 import { Tabs } from "expo-router";
-import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 export default function TabsLayout() {
     return (
@@ -19,8 +19,11 @@ export default function TabsLayout() {
                 name="Index"
                 options={{
                     title: "Home",
-                    tabBarIcon: ({ color }) => (
-                        <FontAwesome5 name="home" size={24} color={color} />
+                    tabBarIcon: ({ color,size }) => (
+                        <MaterialCommunityIcons 
+                        name="calendar-today"
+                         size={size}
+                          color={color as string} />
                     ),
                 }}
             />
