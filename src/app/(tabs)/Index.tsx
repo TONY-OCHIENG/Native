@@ -1,11 +1,15 @@
-import { StyleSheet,Text, View } from 'react-native'
+import {StyleSheet,Text, View } from 'react-native'
+import { Button } from 'react-native-paper'
+import { useAuth } from '../../../lib/auth-context'
 
 export default function Index() {
+  const {signout} = useAuth()
   return (
     <View
     style={styles.view}
     >
         <Text>Hello React Native</Text>  
+        <Button mode='text' onPress={signout}>Sign out</Button>
     </View>
   )
 }
