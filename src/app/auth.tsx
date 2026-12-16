@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, StyleSheet, Text, View } from "react-native";
 import { Button, TextInput, useTheme } from "react-native-paper";
+import { useAuth } from "./auth-context";
 
 
 export default function AuthScreen(){
@@ -13,6 +14,8 @@ export default function AuthScreen(){
         setIsSignup(!isSignup)
     }
 
+    const { signin, signup } = useAuth()
+
     const handleAuthentication = async () => {
         if (!email || !password) {
             setError("Fill all fields")
@@ -22,6 +25,20 @@ export default function AuthScreen(){
         if (password.length < 6) {
             setError ("Password must be at least 6 characters")
             return
+        }
+
+        if (isSignup) {
+            const error = await signup(email,password)
+            if (error) {
+                setError(error)
+                return;
+            } else {
+                const error = await signin(email,password)
+                if(error) {
+                    setError(error)
+                    return;
+                }
+            }
         }
 
         setError(null)
