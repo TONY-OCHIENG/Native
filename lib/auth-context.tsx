@@ -4,6 +4,7 @@ import { account } from "./appwrite";
 
 type AuthContextType = {
   user: Models.User<Models.Preferences> | null;
+  isLoading: boolean;
   signup: (
     email: string,
     password: string,
@@ -18,6 +19,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
  const [user, setUser] = useState<Models.User<Models.Preferences> | null>(null);
+ const [isLoading, setIsLoading] = useState<boolean>(true);
   useEffect(() => {
     getuser()
   },[])
@@ -27,6 +29,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(session)
     } catch (error) {
         setUser(null)
+    } finally{
+        setIsLoading(false)
     }
   }
   const signup = async (email: string, password: string) => {
@@ -49,7 +53,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{user, signin, signup }}>
+    <AuthContext.Provider value={{user,isLoading, signin, signup }}>
       {children}
     </AuthContext.Provider>
   );

@@ -14,7 +14,7 @@ function RoutGuard({ children }: { children: React.ReactNode }) {
     } else if (user && inAuthGroup) {
       router.replace('/Index')
     }
-  });
+  },[user,segments]);
 
   return <>{children}</>;
 }
