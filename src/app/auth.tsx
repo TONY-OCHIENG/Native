@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, StyleSheet, Text, View } from "react-native";
-import { Button, TextInput } from "react-native-paper";
+import { Button, TextInput, useTheme } from "react-native-paper";
 
 
 export default function AuthScreen(){
@@ -8,6 +8,7 @@ export default function AuthScreen(){
     const [email,setEmail] = useState<string>("")
     const [password,setPassword] = useState<string>("")
     const [error,setError] = useState<string | null> ("")
+    const theme = useTheme()
     const handleSwitchMode = () => {
         setIsSignup(!isSignup)
     }
@@ -47,7 +48,7 @@ export default function AuthScreen(){
                 mode="outlined"
                 onChangeText={setPassword}
                 />
-                {error && <Text>{error}</Text>}
+                {error && <Text style={{color: theme.colors.error}}>{error}</Text>}
                 <Button style={style.buttons}  mode="contained">{isSignup ? 'Sign In' : 'Sign Up'}</Button>
                 <Button onPress={handleSwitchMode}> {isSignup ? "Don't have An account Sign Up ": "Already have An account Sign In"}</Button>
         </View>
